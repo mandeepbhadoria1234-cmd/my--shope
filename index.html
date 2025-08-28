@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Shop</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+    }
+    header {
+      background: #222;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      background: #444;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .hero {
+      background: url('https://source.unsplash.com/1600x500/?shop') no-repeat center;
+      background-size: cover;
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .hero h1 {
+      font-size: 50px;
+      margin: 0;
+    }
+    .section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .products {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .product {
+      background: white;
+      padding: 15px;
+      width: 250px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Business Shop</h1>
+    <p>Your one-stop shop for amazing products</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <h1>Welcome to My Shop</h1>
+    <p>Quality Products at Best Prices</p>
+  </section>
+
+  <section class="section" id="products">
+    <h2>Our Products</h2>
+    <div class="products">
+      <div class="product">
+        <img src="https://source.unsplash.com/300x200/?shoes" alt="Shoes">
+        <h3>makhana</h3>
+        <p>₹1200</p>
+      </div>
+      <div class="product">
+        <img src="https://source.unsplash.com/300x200/?tshirt" alt="T-shirt">
+        <h3> thekua</h3>
+        <p>₹200</p>
+      </div>
+      <div class="product">
+        <img src="https://source.unsplash.com/300x200/?watch" alt="Watch">
+        <h3>namkin</h3>
+        <p>₹100</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: mandeep.bhadoria1234@gmail.com </p>
+    <p>Phone: +91 8292917432</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 My Business Shop | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
