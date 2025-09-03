@@ -1,122 +1,168 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Shop</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background: #f8f9fa;
-    }
-    header {
-      background: #222;
-      color: white;
-      padding: 15px;
-      text-align: center;
-    }
-    nav {
-      background: #444;
-      padding: 10px;
-      text-align: center;
-    }
-    nav a {
-      color: white;
-      margin: 0 15px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    .hero {
-      background: url('https://source.unsplash.com/1600x500/?shop') no-repeat center;
-      background-size: cover;
-      color: white;
-      text-align: center;
-      padding: 80px 20px;
-    }
-    .hero h1 {
-      font-size: 50px;
-      margin: 0;
-    }
-    .section {
-      padding: 40px 20px;
-      text-align: center;
-    }
-    .products {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .product {
-      background: white;
-      padding: 15px;
-      width: 250px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    }
-    .product img {
-      width: 100%;
-      border-radius: 10px;
-    }
-    footer {
-      background: #222;
-      color: white;
-      text-align: center;
-      padding: 15px;
-      margin-top: 20px;
-    }
-  </style>
-</head>
-<body>
+import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { ShoppingCart, Percent, Search, BadgeIndianRupee, Copy, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 
-  <header>
-    <h1>My Business Shop</h1>
-    <p>Your one-stop shop for amazing products</p>
-  </header>
+const formatINR = (n) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#products">Products</a>
-    <a href="#contact">Contact</a>
-  </nav>
+const products = [
+  {
+    id: "peri-peri",
+    title: "Peri Peri Makhana",
+    desc: "Spicy roasted foxnuts",
+    mrp: 399,
+    price: 299,
+    image: "https://images.unsplash.com/photo-1604908815062-74d9f1cb43f6?w=800&q=80"
+  },
+  {
+    id: "butter",
+    title: "Salted Butter Makhana",
+    desc: "Classic buttery roasted foxnuts",
+    mrp: 399,
+    price: 299,
+    image: "https://images.unsplash.com/photo-1604908177522-f1c3d6b9d6e4?w=800&q=80"
+  },
+  {
+    id: "caramel",
+    title: "Caramelised Makhana",
+    desc: "Sweet & crunchy caramel-coated",
+    mrp: 399,
+    price: 299,
+    image: "https://images.unsplash.com/photo-1590080876132-3f8f6f52c16d?w=800&q=80"
+  },
+  {
+    id: "thekua",
+    title: "Thekua",
+    desc: "Traditional sweet snack",
+    mrp: 399,
+    price: 299,
+    image: "https://images.unsplash.com/photo-1617196036982-d4b7397c5e5f?w=800&q=80"
+  },
+  {
+    id: "combo",
+    title: "FreshRoute Combo Pack",
+    desc: "All 4 snacks together at a special price",
+    mrp: 1596,
+    price: 999,
+    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80"
+  }
+];
 
-  <section class="hero" id="home">
-    <h1>Welcome to My Shop</h1>
-    <p>Quality Products at Best Prices</p>
-  </section>
+const UPI_ID = "8292917432@pthdfc";
 
-  <section class="section" id="products">
-    <h2>Our Products</h2>
-    <div class="products">
-      <div class="product">
-        <img src="https://source.unsplash.com/300x200/?shoes" alt="Shoes">
-        <h3>makhana</h3>
-        <p>₹1200</p>
+const CouponBanner = ({ code = "FRESH15" }) => {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+  return (
+    <div className="mt-5 rounded-2xl border bg-white p-4 shadow-sm">
+      <div className="flex items-center gap-3">
+        <Percent className="h-5 w-5" />
+        <p className="font-medium">Save 15% with code <span className="font-bold">{code}</span></p>
+        <Button variant="secondary" size="sm" className="ml-auto" onClick={copy}>
+          <Copy className="mr-2 h-4 w-4" /> {copied ? "Copied" : "Copy code"}
+        </Button>
       </div>
-      <div class="product">
-        <img src="https://source.unsplash.com/300x200/?tshirt" alt="T-shirt">
-        <h3> thekua</h3>
-        <p>₹200</p>
-      </div>
-      <div class="product">
-        <img src="https://source.unsplash.com/300x200/?watch" alt="Watch">
-        <h3>namkin</h3>
-        <p>₹100</p>
+      <p className="mt-2 text-sm text-muted-foreground">Apply at checkout. Limited-time offer.</p>
+    </div>
+  );
+};
+
+const Header = () => (
+  <div className="sticky top-0 z-50 -mb-2 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+    <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 py-3">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/80/Circle-icons-shoppingcart.svg" alt="logo" className="h-8 w-8" />
+      <h1 className="text-xl font-bold">FreshRoute.in</h1>
+      <div className="ml-auto flex w-full max-w-md items-center gap-2">
+        <div className="relative w-full">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input className="pl-9" placeholder="Search for products" />
+        </div>
+        <Button variant="outline">
+          <ShoppingCart className="mr-2 h-4 w-4" /> Cart
+        </Button>
       </div>
     </div>
-  </section>
+  </div>
+);
 
-  <section class="section" id="contact">
-    <h2>Contact Us</h2>
-    <p>Email: mandeep.bhadoria1234@gmail.com </p>
-    <p>Phone: +91 8292917432</p>
-  </section>
+const ProductCard = ({ product }) => {
+  const savings = product.mrp - product.price;
+  const upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=FreshRoute&am=${product.price}&cu=INR&tn=${encodeURIComponent(product.title)}`;
 
-  <footer>
-    <p>&copy; 2025 My Business Shop | All Rights Reserved</p>
-  </footer>
+  return (
+    <motion.div layout>
+      <Card className="rounded-2xl hover:shadow">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-xl">{product.title}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-2">
+          <img src={product.image} alt={product.title} className="h-36 w-full rounded-xl object-cover" />
+          <p className="text-sm text-muted-foreground">{product.desc}</p>
+          <div className="flex items-end gap-2">
+            <span className="text-sm text-muted-foreground line-through">{formatINR(product.mrp)}</span>
+            <span className="text-2xl font-extrabold text-emerald-700">{formatINR(product.price)}</span>
+          </div>
+          <div className="rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+            Save {formatINR(savings)} today!
+          </div>
+          <a href={upiLink}>
+            <Button className="mt-2 w-full bg-orange-500 hover:bg-orange-600">
+              <BadgeIndianRupee className="mr-2 h-4 w-4" /> Buy Now
+            </Button>
+          </a>
+        </CardContent>
+      </Card>
+    </motion.div>
+  );
+};
 
-</body>
-</html>
+const FreeConsult = () => (
+  <Card className="mt-4 border-emerald-100 bg-emerald-50">
+    <CardContent className="flex items-start gap-4 p-4">
+      <ShieldCheck className="mt-0.5 h-6 w-6 text-emerald-600" />
+      <div>
+        <p className="text-lg font-semibold">Your order includes FREE Recipe Guide!</p>
+        <p className="text-sm text-muted-foreground">Get healthy snack ideas after your purchase.</p>
+      </div>
+    </CardContent>
+  </Card>
+);
+
+export default function FreshRoutePage() {
+  const [items] = useState(products);
+
+  return (
+    <div className="min-h-screen bg-neutral-50 text-neutral-900">
+      <Header />
+      <main className="mx-auto max-w-5xl px-4 pb-20 pt-6">
+        <section className="grid gap-4 md:grid-cols-3">
+          {items.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </section>
+
+        <FreeConsult />
+        <CouponBanner code="FRESH15" />
+
+        <div className="mt-8 rounded-2xl border bg-white p-5 shadow-sm">
+          <h3 className="mb-2 text-lg font-semibold">Why choose FreshRoute?</h3>
+          <ul className="grid gap-2 text-sm text-muted-foreground md:grid-cols-3">
+            <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4" /> 100% natural ingredients</li>
+            <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4" /> Made fresh in small batches</li>
+            <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4" /> UPI & easy payments</li>
+          </ul>
+        </div>
+      </main>
+    </div>
+  );
+}
